@@ -31,11 +31,12 @@ Write tests that would fail if the promised behaviour broke, not tests that rest
 
 ## Versioning
 
-- One changelog for the whole project: root `CHANGELOG.md` (Keep a Changelog; package releases on top, per-skill history under "Skill history"). Every change to a skill's shipped files adds or extends an entry in the same change, under the package version and the skill's own section. A change without a changelog line is not done.
-- `version` in `package.json` (SemVer) drives `update`: the installer skips a skill that is already at the current version. Bump it for every change to `skills/` or `bin/`.
+- One changelog for the whole project: root `CHANGELOG.md` (Keep a Changelog; package releases on top, per-skill history under "Skill history"). Every change to a skill's shipped files adds or extends an entry in the same change, under `Unreleased`: at the top for the package and in the skill's own section. A change without a changelog line is not done.
+- `version` in `package.json` (SemVer) drives `update`: the installer skips a skill that is already at the current version. A PR from `dev` to `main` that changes `skills/` or `bin/` must bump it.
+- Versions are bumped **only in a PR from `dev` to `main`**. Other changes, commits and PRs (including those into `dev`) never touch `version` or add version numbers to the changelog.
+- The bump level is decided when that PR is created, from all changes since `main`. One bump per PR; at the same time rename the `Unreleased` entries (package and skills) to the new versions with the date.
 - **Patch** (fix, wording, no new or removed behaviour): bump without asking.
 - **Minor** (new skill or behaviour, backward compatible) and **major** (removed or changed behaviour, breaking install change): propose the level and wait for approval.
-- One bump per unreleased change set: extend the current entry instead of bumping again.
 
 ## Safety
 

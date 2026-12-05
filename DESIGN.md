@@ -107,11 +107,11 @@ Harness detection: the harness config directory exists. Not detecting a harness 
 
 ## 5. Versioning, changelog and releases
 
-- `version` in `package.json` is SemVer and drives `update`: the installer skips a skill already at the current version. A PR from `dev` to `main` that changes `skills/` or `bin/` must bump it; a change without a bump never reaches installed copies.
-- Versions are bumped **only in a PR from `dev` to `main`**. Other changes, commits and PRs (including those into `dev`) never touch `version` or add version numbers to the changelog.
-- The bump level is decided when that PR is created, from all changes since `main`. One bump per PR; at the same time rename the `Unreleased` entries (package and skills) to the new versions with the date.
-- **Patch** (fix, wording, no new or removed behaviour): bump without asking.
-- **Minor** (new skill or backward-compatible behaviour) and **major** (removed or changed behaviour, breaking install change): propose the level and wait for approval.
+- `version` in `package.json` is SemVer and drives `update`: the installer skips a skill already at the current version. Every change in `skills/` or `bin/` bumps it in the same change; a change without a bump never reaches installed copies.
+- **Patch** (fix, wording; no new or removed behaviour or config key): bump without asking.
+- **Minor** (new behaviour or config key, backward compatible) and **major** (removed or changed behaviour or config key, breaking install or config): propose the level and wait for approval.
+- One bump per unreleased set of changes: extend the untagged entry for the current version in `CHANGELOG.md`; if a new change needs a higher level, raise the number in that entry and in `package.json`, with approval for that level.
+- A PR into `main` releases a version: after merge, tag the merge commit `v<version>`. PRs into `dev` are not tagged.
 - One changelog: root `CHANGELOG.md`. Package releases on top; per-skill history under "Skill history". Every change to a skill's shipped files adds or extends an entry in the same change, under `Unreleased`: at the top for the package and in the skill's own section. A change without a changelog line is not done.
 - Git tags `vX.Y.Z` mark releases. Tag existence is not verified in this document; check `git tag` before a release.
 
@@ -125,6 +125,7 @@ Dated entries, taken from `CHANGELOG.md`. A changed rule gets a new entry; old e
 - **2026-11-21** — `learnit` export uses fixed templates (`export-readme.md`, `export-tutor-prompt.md`) copied in full. Reason: composed prompts lost the style rules.
 - **2026-11-21** — Acceptance criteria are the completion standard: verification runs in one pass, at most two fix passes, new edge cases go to `docs/backlog/` instead of the skill.
 - **2026-12-04** — Versions are bumped only in a PR from `dev` to `main`, with the level decided when the PR is created; until then changes sit under `Unreleased` in the changelog. Reason: bumping on every change produced too many versions.
+- **2026-12-05** — Versioning rule replaced: every change in `skills/` or `bin/` bumps `version` in the same change; one bump per unreleased set (extend the untagged changelog entry instead of adding a second); a PR into `main` is tagged `v<version>` after merge; PRs into `dev` are not tagged. Supersedes the 2026-12-04 entry above.
 
 ## 7. Open points
 

@@ -31,12 +31,15 @@ Write tests that would fail if the promised behaviour broke, not tests that rest
 
 ## Versioning
 
-- One changelog for the whole project: root `CHANGELOG.md` (Keep a Changelog; package releases on top, per-skill history under "Skill history"). Every change to a skill's shipped files adds or extends an entry in the same change, under `Unreleased`: at the top for the package and in the skill's own section. A change without a changelog line is not done.
-- `version` in `package.json` (SemVer) drives `update`: the installer skips a skill that is already at the current version. A PR from `dev` to `main` that changes `skills/` or `bin/` must bump it.
-- Versions are bumped **only in a PR from `dev` to `main`**. Other changes, commits and PRs (including those into `dev`) never touch `version` or add version numbers to the changelog.
-- The bump level is decided when that PR is created, from all changes since `main`. One bump per PR; at the same time rename the `Unreleased` entries (package and skills) to the new versions with the date.
-- **Patch** (fix, wording, no new or removed behaviour): bump without asking.
-- **Minor** (new skill or behaviour, backward compatible) and **major** (removed or changed behaviour, breaking install change): propose the level and wait for approval.
+- Version: SemVer in `package.json` (`version`). It drives `update`: the installer skips a skill already at the current version.
+- Shipped paths: `skills/` and `bin/` (see `package.json` `files`). Release branch: `main`. Integration branch: `dev`.
+- Every change in a shipped path bumps `version` in the same change. Changes outside shipped paths (docs, `guide/`, `README.md`) need no bump.
+- **Patch** (fix, wording; no new or removed behaviour or config key): bump without asking.
+- **Minor** (new behaviour or config key, backward compatible) and **major** (removed or changed behaviour or config key, breaking install or config): propose the level and wait for approval.
+- One bump per unreleased set of changes. If `CHANGELOG.md` already has an untagged entry for the current version, extend that entry instead of bumping. If a new change needs a higher level than that bump, raise the number in that entry and in `package.json`, with approval for that level. Do not add a second entry.
+- Each bump adds or extends the matching entry in `CHANGELOG.md` (Keep a Changelog: Added / Changed / Fixed / Removed). Package entries go at the top; skill entries go in the skill's own section under "Skill history". A shipped change without a changelog line is not done.
+- A PR into `main` releases a version: after merge, tag the merge commit `v<version>` with the current `package.json` version. Do not tag PRs into `dev`.
+- Fetch tags from `origin` before checking whether a version is tagged.
 
 ## Safety
 

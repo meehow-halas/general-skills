@@ -2,6 +2,11 @@
 
 Format: Keep a Changelog. Package releases come first; per-skill history (the versions the skills went through before and alongside the package) follows.
 
+## 0.3.3 — 2026-12-06
+
+### Fixed
+- mapit: stage status (`in progress`, `done`, `gaps`) is kept in `README.md`. The brief carries the status protocol to the plain executor agent; the orchestrator sets `done`/`gaps` after verification. See mapit 0.2.3.
+
 ## 0.3.2 — 2026-11-23
 
 ### Fixed
@@ -111,6 +116,10 @@ Skill versions are independent of the package version. Entries before 0.5.0 / 0.
 - First version: modes start / plan / learn / check / support / expand / status / resume; global data stored locally in `~/.claude/learning/` (no git); material per stage, not per session; checks and reviews on request; concept map with 1/3/7/21-day reviews; soft 80% gate; learner profile shared across topics; no time limits; domain-agnostic.
 
 ### mapit
+
+#### 0.2.3 — 2026-12-06
+
+- The brief for an `agent`/`mixed` stage carries the status protocol (values, when to set, why) because the executor runs without the skill. The orchestrator sets `done`/`gaps` in `README.md` after verification.
 
 #### 0.2.2 — 2026-11-23
 

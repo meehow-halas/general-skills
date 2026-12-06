@@ -66,7 +66,10 @@ Stage status: `planned` / `in progress` / `gaps` / `done`.
 - Files / materials (paths); a version/CHANGELOG note if project rules require it
 - Depends on: previous stage (`done`)
 
-`NN-<stage>.brief.md`: only for `agent`/`mixed`: a self-contained prompt for the executor: goal, needed context, paths, the full spec text (copied), what not to change, constraints (no commits, no `.env`, no new dependencies or external actions without consent), definition of done.
+`NN-<stage>.brief.md`: only for `agent`/`mixed`: a self-contained prompt for the executor. The executor is a plain agent without this skill and sees only the brief: goal, needed context, paths, the full spec text (copied), what not to change, constraints (no commits, no `.env`, no new dependencies or external actions without consent), definition of done, and the status protocol, copied verbatim:
+  - Status is the `Status` cell of row NN in `README.md`. Values: `planned` (not started), `in progress` (work running), `gaps` (verification failed), `done` (all criteria PASS). Why: later sessions and the user read this table to know what is finished and what may start; a wrong value blocks the next stage or hides a gap.
+  - Set `in progress` in that cell as your first action.
+  - Never set `done` or `gaps`: the orchestrator sets them after an independent check. Your report: changed files, tests run with their real output, each criterion met/not met with evidence (`path:line`).
 
 Write only these files.
 
@@ -87,8 +90,8 @@ Show the file list and the stage table. Ask for approval (`autonomous`: skip). T
    - `agent` part: automatically after realisation: one `Agent` (`general-purpose`, fresh context) gets the spec and brief paths and checks every criterion: `PASS` / `GAP` with evidence (`path:line`, command output); it edits no files. Run the spec's tests yourself and quote the real result.
    - `user` part: a criterion is `PASS` only after the user's explicit confirmation.
 4. Result:
-   - all `PASS` → `done`;
-   - `GAP` or a red test → `gaps` and a list of gaps. One question: fix now (Recommended) or add a new stage. Don't widen scope silently.
+   - all `PASS` → set row NN to `done` in `README.md` (you, the orchestrator);
+   - `GAP` or a red test → set row NN to `gaps` in `README.md` and list the gaps. One question: fix now (Recommended) or add a new stage. Don't widen scope silently.
    - A criterion awaiting the user's consent is not a gap: the stage stays `in progress` until consent is given.
 
 ## Query (any time)

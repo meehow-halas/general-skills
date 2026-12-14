@@ -1,6 +1,6 @@
 ---
 name: mapit
-description: INVOKE when the user asks to plan, map out, or break into stages any undertaking (code, migration, office move, training, event), in any language, or asks what's next in a plan. Saves the plan in docs/plans/, asks one question at a time, then executes the stages with a gate and verification. Can start from an idea parked by _parkit. NOT for Jira/ADO tickets or a plain TODO list in the conversation.
+description: INVOKE whenever the user asks to plan, map out, or split into stages any piece of work, including a code change or feature, a refactor, a migration, a move to another city, a trip, training, an event, a home or life project, in any language, even if they only say plan it or lay out a plan. Also INVOKE when the user wants to resume a saved plan, asks what is next or whether the next stage can start, or says plan it on your own or with no questions. Saves the plan in docs/plans/, asks one question at a time, then runs stages with a gate and verification. Can start from an idea parked by _parkit. NOT for Jira or ADO tickets, or a plain TODO list in the conversation.
 ---
 
 # _mapit
@@ -66,10 +66,14 @@ Stage status: `planned` / `in progress` / `gaps` / `done`.
 - Files / materials (paths); a version/CHANGELOG note if project rules require it
 - Depends on: previous stage (`done`)
 
-`NN-<stage>.brief.md`: only for `agent`/`mixed`: a self-contained prompt for the executor. The executor is a plain agent without this skill and sees only the brief: goal, needed context, paths, the full spec text (copied), what not to change, constraints (no commits, no `.env`, no new dependencies or external actions without consent), definition of done, and the status protocol, copied verbatim:
+`NN-<stage>.brief.md`: only for `agent`/`mixed`: a self-contained prompt for the executor. The executor is a plain agent without this skill and sees only the brief: goal, needed context, paths, the full spec text (copied), what not to change, constraints (no commits, no `.env`, no new dependencies or external actions without consent), definition of done, a `Roles` block, and the status protocol, copied verbatim:
   - Status is the `Status` cell of row NN in `README.md`. Values: `planned` (not started), `in progress` (work running), `gaps` (verification failed), `done` (all criteria PASS). Why: later sessions and the user read this table to know what is finished and what may start; a wrong value blocks the next stage or hides a gap.
   - Set `in progress` in that cell as your first action.
   - Never set `done` or `gaps`: the orchestrator sets them after an independent check. Your report: changed files, tests run with their real output, each criterion met/not met with evidence (`path:line`).
+  - `Roles` block (copied into every brief):
+    - Orchestrator: the session that launched you. Sets `done`/`gaps`, runs the independent check, ticks the spec criteria, archives the plan. Your report goes to it.
+    - Executor (you): sets `in progress`, implements, reports. You never set `done`/`gaps`, never archive, never edit the plan's README beyond the Status cell.
+    - User: consents to anything the spec marks "user consent", and to any commit or push.
 
 Write only these files.
 
@@ -90,7 +94,7 @@ Show the file list and the stage table. Ask for approval (`autonomous`: skip). T
    - `agent` part: automatically after realisation: one `Agent` (`general-purpose`, fresh context) gets the spec and brief paths and checks every criterion: `PASS` / `GAP` with evidence (`path:line`, command output); it edits no files. Run the spec's tests yourself and quote the real result.
    - `user` part: a criterion is `PASS` only after the user's explicit confirmation.
 4. Result:
-   - all `PASS` → set row NN to `done` in `README.md` (you, the orchestrator);
+   - all `PASS` → set row NN to `done` in `README.md` (you, the orchestrator); tick each `- [x]` in the spec with its evidence (`path:line` or command output) and append the real test result to the row's Verification cell;
    - `GAP` or a red test → set row NN to `gaps` in `README.md` and list the gaps. One question: fix now (Recommended) or add a new stage. Don't widen scope silently.
    - A criterion awaiting the user's consent is not a gap: the stage stays `in progress` until consent is given.
 
@@ -109,5 +113,5 @@ Read-only: which stage is running, what's next, whether it can start, gaps, open
 - **Consent before an action:** when project rules require consent (e.g. a version bump), and before a purchase, sending a message, or a booking, ask (`autonomous`: prepare it, add the criterion "user consent", and act only after consent).
 - Don't write secrets or personal data (names, phones, e-mails, account numbers): replace with a description or placeholder.
 - Files only in the plan directory. Exception with consent: one line in "History" of the source backlog file (`YYYY-MM-DD: moved to plan <slug>`).
-- **Archiving:** when all stages are `done`, offer it (one question). Also run it when the user signals they are done with the plan, in any words or language (close, finish, wrap up, we're done, put it away): intent decides, not a keyword. Archiving = move to `archive/<slug>/`, delete `*.brief.md`, fix links; for a plan with a `Source` in the backlog, also delete the backlog file. The request is the consent: don't ask again when every stage is `done`. If some stages are not `done`, ask once (recommendation first: archive anyway, noting the unfinished stages in `README.md`; or keep open). Several plans and unclear which → ask which.
+- **Archiving:** when all stages are `done`, offer it (one question). Also run it when the user signals they are done with the plan, in any words or language (close, finish, wrap up, we're done, put it away): intent decides, not a keyword. Archiving = move to `archive/<slug>/`, delete `*.brief.md` (briefs are not kept), fix every path in `README.md` and the specs, and check no file still names the old location (grep for the old path); no stage may be `done` with unticked criteria, else ask once; for a plan with a `Source` in the backlog, also delete the backlog file. The request is the consent: don't ask again when every stage is `done`. If some stages are not `done`, ask once (recommendation first: archive anyway, noting the unfinished stages in `README.md`; or keep open). Several plans and unclear which → ask which.
 - No commits, pushes, or PRs unless the user asks. Don't touch `.env`.

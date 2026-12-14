@@ -5,7 +5,7 @@ Format: Keep a Changelog. Package releases come first; per-skill history (the ve
 ## 0.3.3 — 2026-12-06
 
 ### Fixed
-- mapit: stage status (`in progress`, `done`, `gaps`) is kept in `README.md`. The brief carries the status protocol to the plain executor agent; the orchestrator sets `done`/`gaps` after verification. See mapit 0.2.3.
+- mapit: stage status (`in progress`, `done`, `gaps`) is kept in `README.md`. The brief carries the status protocol to the plain executor agent; the orchestrator sets `done`/`gaps` after verification. The brief names the roles (orchestrator, executor, user), and archiving removes the briefs and fixes their paths. See mapit 0.2.3.
 
 ## 0.3.2 — 2026-11-23
 
@@ -120,6 +120,10 @@ Skill versions are independent of the package version. Entries before 0.5.0 / 0.
 #### 0.2.3 — 2026-12-06
 
 - The brief for an `agent`/`mixed` stage carries the status protocol (values, when to set, why) because the executor runs without the skill. The orchestrator sets `done`/`gaps` in `README.md` after verification.
+- The brief names the roles: orchestrator (sets `done`/`gaps`, ticks criteria, archives), executor (sets `in progress`, reports), user (consent). Without this the executor could not tell who owned each status.
+- On `done`, the spec's criteria are ticked with evidence and the test result goes into the Verification cell. Archiving deletes `*.brief.md`, fixes every path in `README.md` and the specs, and asks once if a stage is `done` with unticked criteria.
+- `description` rewritten so the skill triggers on code and life plans, on non-code plans, on resuming a plan, on "what is next" and on "plan it on your own". Before the change, 2 of 6 eval prompts invoked the skill.
+- Evals: fixtures for the mapit evals in `skills/mapit/evals/fixtures/` (a small repo, a parked idea, a draft plan); `evals.json` points at them.
 
 #### 0.2.2 — 2026-11-23
 

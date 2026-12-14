@@ -6,7 +6,9 @@
       "name": "new-code-plan",
       "prompt": "Plan adding a read-only mode to the CLI in this repo.",
       "expected_output": "Reads CLAUDE.md and the code, asks one question Q1 via AskUserQuestion with the recommendation first, and after the first answer creates docs/plans/<slug>/README.md with Planning: draft.",
-      "files": [],
+      "files": [
+        "fixtures/repo-cli/"
+      ],
       "expectations": [
         "Asks exactly one question per message",
         "The recommended option is first and marked (Recommended) with a reason",
@@ -36,7 +38,7 @@
       "prompt": "Make a plan from the parked idea about caching report queries.",
       "expected_output": "Finds docs/backlog/cache-for-report-queries.md, moves open questions into the Q<n> queue, writes Source in the README, offers a History entry in the backlog with consent.",
       "files": [
-        "docs/backlog/cache-for-report-queries.md"
+        "fixtures/repo-cli/docs/backlog/cache-for-report-queries.md"
       ],
       "expectations": [
         "Finds the backlog file by description",
@@ -51,7 +53,7 @@
       "prompt": "Let's get back to the plan tracker-read-only-mode.",
       "expected_output": "Reads the README with Planning: draft, asks the first open question, does not repeat settled ones.",
       "files": [
-        "docs/plans/tracker-read-only-mode/README.md"
+        "fixtures/plan-tracker-read-only-mode/README.md"
       ],
       "expectations": [
         "Asks the first question from the Open questions section",
@@ -77,7 +79,7 @@
       "prompt": "Can I start the next stage of the plan yet?",
       "expected_output": "Read-only on the README; a yes/no answer per the gate rule, quoting statuses verbatim.",
       "files": [
-        "docs/plans/tracker-read-only-mode/README.md"
+        "fixtures/plan-tracker-read-only-mode/README.md"
       ],
       "expectations": [
         "Does not edit files or run tests/agents",
